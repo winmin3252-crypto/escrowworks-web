@@ -18,7 +18,7 @@ button{font:inherit}
 header{height:78px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(230,235,243,.8);position:sticky;top:0;z-index:20}
 .nav{height:100%;display:flex;align-items:center;justify-content:space-between}
 .brand{font-size:20px;font-weight:850;letter-spacing:-.8px;color:var(--navy);display:flex;align-items:center;gap:10px}
-.brandmark{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#3c8bff,#1747a5);display:grid;place-items:center;color:#fff;font-size:17px;box-shadow:0 5px 14px #246bdb40}
+.logo-svg{height:36px;width:auto;flex:none}
 nav.gnb{display:flex;align-items:center;gap:34px;font-size:14px;font-weight:650;color:#34445c}
 nav.gnb a{padding:6px 0;border-bottom:2px solid transparent}
 nav.gnb a:hover{color:var(--blue)}
@@ -185,7 +185,24 @@ footer{background:#061329;color:#9aabc3;padding:42px 0;font-size:12px}
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#/home"><span class="brandmark">E</span> ESCROW WORKS</a>
+    <a class="brand" href="#/home"><svg class="logo-svg" viewBox="30 12 110 72" role="img" aria-label="ESCROW WORKS 로고" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="logoBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/><stop offset="55%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="logoGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e5c98b"/><stop offset="50%" stop-color="#c9a55c"/><stop offset="100%" stop-color="#a8833e"/>
+    </linearGradient>
+    <linearGradient id="logoCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <path d="M 62 22 L 42 42 Q 36 48 42 54 L 62 74 Q 68 80 74 74 L 84 64 L 75 55 L 68 62 L 54 48 L 68 34 L 75 41 L 84 32 L 74 22 Q 68 16 62 22 Z" fill="url(#logoBlue)"/>
+  <rect x="48" y="43.5" width="22" height="9" rx="4.5" fill="url(#logoBlue)"/>
+  <path d="M 96 22 L 76 42 Q 70 48 76 54 L 96 74 Q 102 80 108 74 L 112 70 L 103 61 L 102 62 L 88 48 L 102 34 L 103 35 L 112 26 L 108 22 Q 102 16 96 22 Z" fill="url(#logoGold)"/>
+  <path d="M 103 35 L 116 48 L 103 61 L 112 70 L 128 54 Q 134 48 128 42 L 112 26 Z" fill="url(#logoCyan)"/>
+  <path d="M 68 34 L 78 24 L 86 32 L 76 42 Z" fill="url(#logoBlue)"/>
+</svg> ESCROW WORKS</a>
     <nav class="gnb" id="gnb">
       <a href="#/about" data-route="about">회사소개</a>
       <a href="#/services" data-route="services">서비스</a>
@@ -381,7 +398,7 @@ footer{background:#061329;color:#9aabc3;padding:42px 0;font-size:12px}
           <ul>
             <li><b>회사명</b>소속 회사 또는 기관명</li>
             <li><b>담당자</b>문의 담당자 성함과 직책</li>
-            <li><b>연락처</b>회신 가능한 전화번호 또는 이메일</li>
+            <li><b>회신 이메일</b>답변을 받을 이메일 주소</li>
             <li><b>문의 내용</b>필요한 서비스와 희망 일정</li>
           </ul>
         </div>
@@ -398,8 +415,8 @@ footer{background:#061329;color:#9aabc3;padding:42px 0;font-size:12px}
     </div></div>
     <section>
       <div class="wrap grid-3">
-        <article class="card"><div class="ico">✉</div><h3>이메일 문의</h3><p>[문의 이메일 입력]<br>문의 내용을 남겨주시면 확인 후 회신드리겠습니다.</p></article>
-        <article class="card"><div class="ico">☎</div><h3>전화 문의</h3><p>[대표 전화번호 입력]<br>운영 시간: [평일 시간 입력]</p></article>
+        <article class="card"><div class="ico">✉</div><h3>이메일 문의</h3><p>escrowworks@gmail.com<br>문의 내용을 남겨주시면 확인 후 회신드리겠습니다.</p></article>
+        <article class="card"><div class="ico">↩</div><h3>회신 안내</h3><p>접수된 문의는 내용을 확인한 뒤 순서대로 회신드리겠습니다.</p></article>
         <article class="card"><div class="ico">✎</div><h3>문의 양식</h3><p>서비스 도입과 제휴 내용을 양식으로 접수할 수 있습니다.</p><button class="more" data-open-contact>문의 양식 열기 →</button></article>
       </div>
     </section>
@@ -454,9 +471,9 @@ footer{background:#061329;color:#9aabc3;padding:42px 0;font-size:12px}
         <div class="err">담당자 성함을 입력해 주세요.</div>
       </div>
       <div class="field" data-field>
-        <label>연락처 또는 이메일 <em>*</em></label>
-        <input name="contact" placeholder="회신받을 연락처 또는 이메일">
-        <div class="err">회신받을 연락처 또는 이메일을 입력해 주세요.</div>
+        <label>회신 이메일 <em>*</em></label>
+        <input name="contact" type="email" placeholder="회신받을 이메일 주소">
+        <div class="err">회신받을 이메일 주소를 입력해 주세요.</div>
       </div>
       <div class="field">
         <label>문의 유형</label>
@@ -479,7 +496,7 @@ footer{background:#061329;color:#9aabc3;padding:42px 0;font-size:12px}
 
 <script>
 // 문의 메일을 받을 주소. 실제 운영 시 이 값만 바꾸면 됩니다.
-const CONTACT_EMAIL = "[문의 이메일 입력]";
+const CONTACT_EMAIL = "escrowworks@gmail.com";
 
 const pages = ["home","about","services","process","support"];
 
@@ -536,7 +553,7 @@ document.getElementById("inquiryForm").addEventListener("submit", e => {
 
   const v = Object.fromEntries(new FormData(form).entries());
   const subject = `[문의] ${v.type} - ${v.company}`;
-  const body = `회사명: ${v.company}\n담당자: ${v.name}\n연락처/이메일: ${v.contact}\n문의 유형: ${v.type}\n\n문의 내용:\n${v.message}`;
+  const body = `회사명: ${v.company}\n담당자: ${v.name}\n회신 이메일: ${v.contact}\n문의 유형: ${v.type}\n\n문의 내용:\n${v.message}`;
   location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   closeContact();
   form.reset();
