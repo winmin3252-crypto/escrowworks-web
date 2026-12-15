@@ -432,6 +432,34 @@ footer{background:#061329;color:#9aabc3;padding:42px 0;font-size:12px}
     </section>
   </div>
 
+  <!-- LIBRARY (자료실: 공개 자료는 바로, 비공개 자료는 비밀번호 입력 후) -->
+  <div class="page" data-page="download">
+    <div class="banner"><div class="wrap">
+      <div class="eyebrow">LIBRARY</div>
+      <h1>자료실</h1>
+      <p>공개 자료는 바로 받을 수 있고, 비공개 자료는 비밀번호를 입력하면 볼 수 있습니다.</p>
+    </div></div>
+    <section>
+      <div class="wrap" style="max-width:760px">
+        <h3 style="color:var(--navy);margin:0 0 16px">공개 자료</h3>
+        <div id="pubList"></div>
+
+        <div class="card" id="lockBox" style="padding:28px;margin-top:32px">
+          <h3 style="color:var(--navy);margin:0 0 6px">비공개 자료</h3>
+          <p style="color:var(--muted);font-size:14px;margin:0 0 18px">비밀번호를 입력하면 비공개 자료 목록이 나타납니다.</p>
+          <form id="libForm" novalidate>
+            <div class="field" data-field>
+              <input type="password" name="pw" autocomplete="off" placeholder="비밀번호를 입력해 주세요">
+              <div class="err">비밀번호가 올바르지 않습니다.</div>
+            </div>
+            <button type="submit" class="btn btn-primary submit">확인</button>
+          </form>
+        </div>
+        <div id="privList" style="margin-top:32px"></div>
+      </div>
+    </section>
+  </div>
+
 </main>
 
 <footer>
@@ -498,7 +526,7 @@ footer{background:#061329;color:#9aabc3;padding:42px 0;font-size:12px}
 // 문의 메일을 받을 주소. 실제 운영 시 이 값만 바꾸면 됩니다.
 const CONTACT_EMAIL = "escrowworks@gmail.com";
 
-const pages = ["home","about","services","process","support"];
+const pages = ["home","about","services","process","support","download"];
 
 function currentRoute(){
   const h = location.hash.replace(/^#\/?/, "");
@@ -510,7 +538,7 @@ function showPage(route){
   document.querySelectorAll("nav.gnb a[data-route]").forEach(a => a.classList.toggle("active", a.dataset.route === route));
   document.getElementById("gnb").classList.remove("open");
   window.scrollTo({top:0, behavior:"instant"});
-  document.title = (route === "home" ? "" : {about:"회사소개",services:"서비스",process:"이용안내",support:"고객지원"}[route] + " | ") + "ESCROW WORKS | 신뢰를 연결하는 기술";
+  document.title = (route === "home" ? "" : {about:"회사소개",services:"서비스",process:"이용안내",support:"고객지원",download:"자료실"}[route] + " | ") + "ESCROW WORKS | 신뢰를 연결하는 기술";
 }
 
 window.addEventListener("hashchange", () => showPage(currentRoute()));
@@ -558,6 +586,53 @@ document.getElementById("inquiryForm").addEventListener("submit", e => {
   closeContact();
   form.reset();
 });
+
+// ===== 자료실 설정 =====
+// 자료 추가: 아래 목록에 한 줄씩 추가하세요. open:true = 공개, open:false = 비공개(비밀번호 필요)
+// file은 저장소에 올린 파일 이름과 같아야 합니다.
+const LIBRARY = [
+  // { title: "회사 소개서", file: "company-intro.pdf", date: "2026-12-15", open: true },
+  { title: "에스크로 정산앱 (Android)", file: "escrow-settlement.apk", date: "2026-12-15", open: false },
+];
+// 비공개 자료 전체 비밀번호의 SHA-256 해시 (원문은 저장하지 않음)
+const LIB_HASH = "ca175f846b894eb35f2fb471c44523e59b04e0521a5be7528e0fe4e0163912f2";
+
+function rowHTML(item){
+  return '<div class="card" style="padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:12px">'
+    + '<div><div style="font-weight:700;color:var(--navy);font-size:16px">' + item.title + '</div>'
+    + '<div style="color:var(--muted);font-size:13px;margin-top:4px">' + item.date + '</div></div>'
+    + '<a class="btn btn-primary" href="' + item.file + '" download>다운로드</a></div>';
+}
+function renderPublic(){
+  const list = LIBRARY.filter(i => i.open);
+  document.getElementById("pubList").innerHTML = list.length
+    ? list.map(rowHTML).join("")
+    : '<p style="color:var(--muted);font-size:14px">공개 자료가 없습니다.</p>';
+}
+function renderPrivate(){
+  // 비공개 자료 링크는 비밀번호를 맞춘 뒤에만 페이지에 만들어집니다.
+  const list = LIBRARY.filter(i => !i.open);
+  document.getElementById("privList").innerHTML = list.map(rowHTML).join("");
+}
+async function sha256Hex(text){
+  const data = new TextEncoder().encode(text);
+  const buf = await crypto.subtle.digest("SHA-256", data);
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,"0")).join("");
+}
+document.getElementById("libForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const input = e.target.querySelector("input[name=pw]");
+  const wrap = input.closest("[data-field]");
+  const ok = (await sha256Hex(input.value)) === LIB_HASH;
+  wrap.classList.toggle("invalid", !ok);
+  if(ok){
+    document.getElementById("lockBox").style.display = "none";
+    renderPrivate();
+  } else {
+    input.focus(); input.select();
+  }
+});
+renderPublic();
 </script>
 </body>
 </html>
